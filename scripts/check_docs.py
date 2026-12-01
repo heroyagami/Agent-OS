@@ -19,6 +19,7 @@ SKILLS = (
 REQUIRED = (
     "README.md", "CHANGELOG.md", "core/universal-core.md", "core/task-router.md",
     *(f"skills/{name}/SKILL.md" for name in SKILLS),
+    "skills/video-production/references/iterative-review.md",
     *(f"skills/task-orchestrator/references/{name}.md" for name in (
         "task-decomposition", "adversarial-review", "quality-gates",
     )),

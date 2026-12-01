@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — video iteration review
+
+- 为 video-production 增加反馈驱动的 V1→Vn 迭代规范：时间点证据、前三项改进建议、参考作品分析、授权内小步修改和实际导出复验。
+- 明确动态视觉、镜头/主体运动与声画同步应服务于信息表达；不绑定 Antigravity、Gemini 或宿主专属命令。
+- 增加文档静态检查与视频迭代行为验收场景；不新增 Agent 岗位或运行时能力。
+
 ## Unreleased — P2 host readiness
 
 - 新增三宿主只读健康检查入口，Codex 固定官方版本与隔离进程协议验证，Hermes HTTP 健康检查与 Claude SDK 存在性检查；不调用模型，不授予生产权限。

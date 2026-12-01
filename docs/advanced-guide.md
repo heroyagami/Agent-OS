@@ -11,6 +11,7 @@
 - 想了解方法：先读 [Universal Core](../core/universal-core.md) 与 [Task Router](../core/task-router.md)。
 - 想接入项目：按下方“快速开始”及 [适配入口](../adapters/README.md) 操作。
 - 想执行复杂任务：读 [Task Orchestrator](../skills/task-orchestrator/SKILL.md)，到相应阶段再读 references。
+- 想制作或迭代视频：读 [video-production Skill](../skills/video-production/SKILL.md)；V1/V2 反馈审查时再读 [迭代审查参考](../skills/video-production/references/iterative-review.md)。
 - 想设计长期 AI 员工、岗位权限与 Agent 交接：读 [AI员工操作模型](agent-workforce-model.md)，按需使用角色、团队和交接模板。
 - 想扩展或核验：查看下方扩展流程、[兼容性](compatibility.md)、[验收场景](acceptance-scenarios.md) 和 [进阶模式验收](agent-workflow-acceptance.md)。
 

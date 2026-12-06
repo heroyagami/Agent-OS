@@ -12,6 +12,7 @@
 - 想接入项目：按下方“快速开始”及 [适配入口](../adapters/README.md) 操作。
 - 想执行复杂任务：读 [Task Orchestrator](../skills/task-orchestrator/SKILL.md)，到相应阶段再读 references。
 - 想制作或迭代视频：读 [video-production Skill](../skills/video-production/SKILL.md)；V1/V2 反馈审查时再读 [迭代审查参考](../skills/video-production/references/iterative-review.md)。
+- 想制作粒子、流场、动态背景或生成式动画：读 [procedural-visuals Skill](../skills/procedural-visuals/SKILL.md)，按需查看参考目录和 p5.js 模板。
 - 想设计长期 AI 员工、岗位权限与 Agent 交接：读 [AI员工操作模型](agent-workforce-model.md)，按需使用角色、团队和交接模板。
 - 想扩展或核验：查看下方扩展流程、[兼容性](compatibility.md)、[验收场景](acceptance-scenarios.md) 和 [进阶模式验收](agent-workflow-acceptance.md)。
 
@@ -27,7 +28,7 @@ Agent OS 将第一性原理、逆向规划、风险前置、依赖管理、最�
 | --- | --- | --- | --- |
 | L1 Core | 如何判断、行动与选择流程 | `core/universal-core.md`、`core/task-router.md` | 启用进阶模式后读取 Core 与 Router |
 | L2 Workflow | 复杂工作怎样拆解、执行、审查和验收 | `skills/task-orchestrator/`、`workflows/` 与 `templates/` | T2/T3 或确有编排需要；references 分阶段读取 |
-| L3 Skills | 领域内怎样制作与验证 | 视觉、视频、软件、研究、现代 Web，以及横切的 `agent-architecture`、`agent-dispatcher`、`experience-curator`、`voice-command-router` | 路由命中领域制作、员工调度、经验沉淀或语音入口时 |
+| L3 Skills | 领域内怎样制作与验证 | 视觉、视频、程序化视觉、软件、研究、现代 Web，以及横切的 `agent-architecture`、`agent-dispatcher`、`experience-curator`、`voice-command-router` | 路由命中领域制作、员工调度、经验沉淀或语音入口时 |
 | L4 Project | 当前项目有哪些真实约束 | 宿主已有规范；缺失时可用项目上下文模板 | 先读取当前范围内项目规范 |
 
 L2 用 Skill 格式承载工作流，是复用包装方式，不是新增第五层。`adapters/` 是宿主接入层，负责入口与路径，不另维护一套方法。L4 的内容属于各宿主项目，本仓库只提供可选模板，不能替代用户已有规范。
@@ -84,6 +85,9 @@ Agent-OS/
 │   │   └── references/
 │   ├── visual-design/SKILL.md
 │   ├── video-production/SKILL.md
+│   ├── procedural-visuals/
+│   │   ├── SKILL.md
+│   │   └── references/
 │   ├── software-engineering/SKILL.md
 │   ├── modern-web-guidance/SKILL.md
 │   └── deep-research/SKILL.md
@@ -127,7 +131,8 @@ Agent-OS/
 │   ├── agent-team-design.md
 │   ├── agent-handoff.md
 │   ├── agent-task.md
-│   └── voice-command.md
+│   ├── voice-command.md
+│   └── p5js-starter/ (README.md, index.html, sketch.js)
 ├── adapters/
 │   ├── README.md
 │   ├── codex/
@@ -141,6 +146,7 @@ Agent-OS/
 │   └── original-prompt.md
 ├── scripts/
 │   ├── check_docs.py
+│   ├── check_procedural_visuals.py
 │   ├── check_agent_registry.py
 │   ├── check_experience_proposals.py
 │   ├── check_voice_commands.py
@@ -210,7 +216,7 @@ Markdown 链接不是导入语法；路由器是决策规则，不是调度程�
 
 单张封面通常走 T1 + [visual-design](../skills/visual-design/SKILL.md)：确认平台尺寸与文案 → 低成本布局验证 → 背景/主体/字体/色彩分层制作 → 整体整合 → 打开真实导出，检查缩略图和裁切。若变成系列封面、多尺寸、多素材协作，再升 T2。
 
-视频使用 [video-production](../skills/video-production/SKILL.md)，软件使用 [software-engineering](../skills/software-engineering/SKILL.md)，Web 页面与浏览器平台任务按需使用 [modern-web-guidance](../skills/modern-web-guidance/SKILL.md)，研究使用 [deep-research](../skills/deep-research/SKILL.md)。它们提供专业方法，具体生成、搜索、构建与发布依赖宿主工具和授权。
+视频使用 [video-production](../skills/video-production/SKILL.md)；需要粒子、流场或生成式动态图形时组合 [procedural-visuals](../skills/procedural-visuals/SKILL.md)。软件使用 [software-engineering](../skills/software-engineering/SKILL.md)，Web 页面与浏览器平台任务按需使用 [modern-web-guidance](../skills/modern-web-guidance/SKILL.md)，研究使用 [deep-research](../skills/deep-research/SKILL.md)。它们提供专业方法，具体生成、搜索、构建与发布依赖宿主工具和授权。
 
 ## 扩展与维护
 
@@ -226,6 +232,7 @@ Markdown 链接不是导入语法；路由器是决策规则，不是调度程�
 
 ```sh
 python scripts/check_docs.py
+python scripts/check_procedural_visuals.py
 python scripts/check_agent_registry.py
 python scripts/check_experience_proposals.py
 python scripts/check_voice_commands.py

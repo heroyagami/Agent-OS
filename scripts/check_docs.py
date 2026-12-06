@@ -13,13 +13,19 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = (
-    "task-orchestrator", "agent-architecture", "agent-dispatcher", "experience-curator", "voice-command-router", "visual-design", "video-production",
+    "task-orchestrator", "agent-architecture", "agent-dispatcher", "experience-curator", "voice-command-router", "visual-design", "procedural-visuals", "video-production",
     "software-engineering", "deep-research", "modern-web-guidance",
 )
 REQUIRED = (
     "README.md", "CHANGELOG.md", "core/universal-core.md", "core/task-router.md",
     *(f"skills/{name}/SKILL.md" for name in SKILLS),
     "skills/video-production/references/iterative-review.md",
+    "skills/procedural-visuals/references/openprocessing-catalog.md",
+    "skills/procedural-visuals/references/p5js-techniques.md",
+    "skills/procedural-visuals/references/visual-effects-library.md",
+    "skills/procedural-visuals/references/licensing-rules.md",
+    "templates/p5js-starter/README.md", "templates/p5js-starter/index.html",
+    "templates/p5js-starter/sketch.js", "scripts/check_procedural_visuals.py",
     *(f"skills/task-orchestrator/references/{name}.md" for name in (
         "task-decomposition", "adversarial-review", "quality-gates",
     )),
@@ -236,7 +242,9 @@ def main():
                           ("docs/agent-workforce-model.md", "../voice/README.md"),
                           ("core/task-router.md", "../runtime/README.md"),
                           ("docs/agent-workforce-model.md", "../runtime/README.md"),
-                          ("docs/advanced-guide.md", "../runtime/README.md")):
+                          ("docs/advanced-guide.md", "../runtime/README.md"),
+                          ("core/task-router.md", "../skills/procedural-visuals/SKILL.md"),
+                          ("docs/advanced-guide.md", "../skills/procedural-visuals/SKILL.md")):
         if target not in documents.get(ROOT / entry, ""):
             fail(entry, f"missing required link: {target}")
     prompt = documents.get(ROOT / "core/universal-core.md", "")

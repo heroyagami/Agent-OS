@@ -1,6 +1,6 @@
 # Task Router
 
-这是可选进阶模式的轻量决策入口。日常只复制通用提示词即可，不要求读取本文件、填写计划或启用全部 Skills。先读当前项目实际规范，按复杂度选择 T0–T2；高影响风险优先提升到 T3，任务中出现新风险随时重判。
+这是可选进阶模式的轻量入口。日常只需通用提示词；先读项目规范，再按复杂度选择 T0–T2，高影响风险升 T3，出现新风险随时重判。
 
 | 模式 | 判断信号 | 最少动作与加载 |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ T3 的正式独立审查由另一位获授权的人员/审查者承担；工具�
 | --- | --- | --- |
 | 投标、询价、报价响应、成套打印或邮寄 | [文档交付偏好](../docs/document-delivery-preferences.md) | 按本次指定格式及分封要求交付；多附件或多版本时加编排 |
 | 跨阶段协调、复杂交付或 T2/T3 | [task-orchestrator](../skills/task-orchestrator/SKILL.md) | 只加载当前阶段需要的 reference |
-| 封面、海报、UI、信息图、品牌视觉 | [visual-design](../skills/visual-design/SKILL.md) | 多规格或多素材依赖时加编排 |
+| 封面、海报、UI、信息图、品牌视觉；粒子/流场/生成式动画 | [visual-design](../skills/visual-design/SKILL.md) · [procedural-visuals](../skills/procedural-visuals/SKILL.md) | 视频任务组合 video-production |
 | 脚本、分镜、剪辑、声音、字幕、导出 | [video-production](../skills/video-production/SKILL.md) | 视觉阶段再读 visual-design，勿启动即读全部 |
 | 功能、修复、架构、测试与发布 | [software-engineering](../skills/software-engineering/SKILL.md) | 先用项目原有工具链，生产变更升 T3 |
 | Web 页面、CSS、浏览器 API、性能、无障碍与兼容性 | [modern-web-guidance](../skills/modern-web-guidance/SKILL.md) | 与 software-engineering 组合；按需检索少量指南，不加载整套知识库；纯后端和纯 Remotion 时间线任务不触发 |

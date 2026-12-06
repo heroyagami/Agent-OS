@@ -30,6 +30,6 @@
 
 ## 按需补充
 
-[文档交付偏好](docs/document-delivery-preferences.md) · [AI员工](docs/agent-workforce-model.md) · [领域路由](core/task-router.md) · [进阶指南](docs/advanced-guide.md) · [Runtime Adapter](runtime/README.md) · [项目注册与执行](runtime/project-routing.md)
+[文档偏好](docs/document-delivery-preferences.md) · [AI员工](docs/agent-workforce-model.md) · [领域路由](core/task-router.md) · [进阶指南](docs/advanced-guide.md) · [Runtime](runtime/README.md) · [项目路由](runtime/project-routing.md) · [程序化视觉](skills/procedural-visuals/SKILL.md)
 
 项目、身份及技能由授权宿主按需读取；运行时尚未部署，链接不授予权限。

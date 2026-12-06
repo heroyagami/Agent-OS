@@ -26,6 +26,8 @@ jobs:
         run: python3 scripts/check_runtime_registry.py
       - name: Check Markdown, links, Skills and adapters
         run: python3 scripts/check_docs.py
+      - name: Check Procedural Visuals Skill and deterministic starter
+        run: python3 scripts/check_procedural_visuals.py
       - name: Check employee registry and lifecycle
         run: python3 scripts/check_agent_registry.py
       - name: Check experience proposal privacy and promotion gates

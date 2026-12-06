@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — procedural visuals skill
+
+- 新增 procedural-visuals Skill，以 p5.js 为默认 2D 程序化视觉能力，按需组合 Three.js/p5.sound；不新增 Agent 或改动 Runtime Core。
+- 建立 OpenProcessing 参考目录、视觉效果参数库、许可证审查规则和 p5.js 逐帧渲染起步模板；未知授权的社区作品只作灵感参考。
+- 将程序化视觉接入任务路由、video-production/visual-design，并增加静态契约检查与 CI 步骤；浏览器实渲染和最终视频导出仍由宿主验收。
+
 ## Unreleased — video iteration review
 
 - 为 video-production 增加反馈驱动的 V1→Vn 迭代规范：时间点证据、前三项改进建议、参考作品分析、授权内小步修改和实际导出复验。

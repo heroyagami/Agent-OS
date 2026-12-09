@@ -219,7 +219,7 @@ def main():
     for skill in all_skills:
         if f"../skills/{skill}/SKILL.md" not in router:
             fail("core/task-router.md", f"missing route for {skill}")
-    for entry in ("adapters/codex/AGENTS.md", "adapters/claude/CLAUDE.md", "adapters/hermes/AGENTS.md", "adapters/antigravity/GEMINI.md":)
+    for entry in ("adapters/codex/AGENTS.md", "adapters/claude/CLAUDE.md", "adapters/hermes/AGENTS.md", "adapters/antigravity/GEMINI.md"):
         for core in ("universal-core", "task-router"):
             if f".agent-os/core/{core}.md" not in documents.get(ROOT / entry, ""):
                 fail(entry, f"missing host-root entry to {core}")

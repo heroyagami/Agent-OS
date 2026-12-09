@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — antigravity adapter and dynamic skill checks
+
+- 新增 `adapters/antigravity/`（`README.md` 与 `GEMINI.md` 入口片段），为 Google Antigravity 与 Gemini CLI 提供指令发现层接入规范，并在 `adapters/README.md` 与 `docs/compatibility.md` 补充兼容性与核验边界记录。
+- 升级 `scripts/check_docs.py`：在保留基线 Skill 校验的基础上动态扫描 `skills/*/` 目录，强制每个新增 Skill 目录具备合法 `SKILL.md` 并在 `core/task-router.md` 中注册；同步纳入 `adapters/antigravity/GEMINI.md` 入口校验。
+
 ## Unreleased — procedural visuals skill
 
 - 新增 procedural-visuals Skill，以 p5.js 为默认 2D 程序化视觉能力，按需组合 Three.js/p5.sound；不新增 Agent 或改动 Runtime Core。

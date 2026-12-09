@@ -12,13 +12,13 @@ from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = (
+BASELINE_SKILLS = (
     "task-orchestrator", "agent-architecture", "agent-dispatcher", "experience-curator", "voice-command-router", "visual-design", "procedural-visuals", "video-production",
     "software-engineering", "deep-research", "modern-web-guidance",
 )
 REQUIRED = (
     "README.md", "CHANGELOG.md", "core/universal-core.md", "core/task-router.md",
-    *(f"skills/{name}/SKILL.md" for name in SKILLS),
+    *(f"skills/{name}/SKILL.md" for name in BASELINE_SKILLS),
     "skills/video-production/references/iterative-review.md",
     "skills/procedural-visuals/references/openprocessing-catalog.md",
     "skills/procedural-visuals/references/p5js-techniques.md",
@@ -36,7 +36,7 @@ REQUIRED = (
     "adapters/README.md", "adapters/codex/README.md", "adapters/codex/AGENTS.md",
     "adapters/claude/README.md", "adapters/claude/CLAUDE.md",
     "adapters/hermes/README.md", "adapters/hermes/AGENTS.md",
-    "adapters/hermes/SOUL.md", "docs/compatibility.md",
+    "adapters/hermes/SOUL.md","adapters/antigravity/README.md", "adapters/antigravity/GEMINI.md",  "docs/compatibility.md",
     "docs/acceptance-scenarios.md", "docs/document-delivery-preferences.md",
     "docs/agent-workforce-model.md", "docs/advanced-guide.md",
     "workflows/agent-team-design.md", "workflows/agent-dispatch.md", "workflows/experience-promotion.md", "workflows/voice-command.md", "registry/README.md",
@@ -56,7 +56,13 @@ REQUIRED = (
     "docs/original-prompt.md", "scripts/check_docs.py",
 )
 
-
+def discover_skills():
+    """Return sorted skill directory names under skills/."""
+    skills_dir = ROOT / "skills"
+    if not skills_dir.is_dir():
+        return ()
+    return tuple(sorted(p.name for p in skills_dir.iterdir() if p.is_dir() and not p.name.startswith(".")))
+    
 def visible_lines(content):
     """Remove YAML and fenced code, preserving source line numbers."""
     lines = content.splitlines()
@@ -104,7 +110,9 @@ def main():
     for name in REQUIRED:
         if not (ROOT / name).is_file():
             fail(name, "required file missing")
-
+    discovered_skills = discover_skills()
+    all_skills = tuple(sorted(set(BASELINE_SKILLS) | set(discovered_skills)))
+    
     # Limit checks to project documents, never traverse an embedded .git tree.
     paths = sorted({ROOT / "README.md", ROOT / "CHANGELOG.md"} | {
         path for folder in ("core", "skills", "templates", "adapters", "docs", "workflows", "registry", "experience", "voice", "runtime")
@@ -185,8 +193,11 @@ def main():
                 fail(name, f"line {number}: heading marker lacks space")
 
     names = set()
-    for skill in SKILLS:
+    for skill in all_skills:
         path = ROOT / "skills" / skill / "SKILL.md"
+        if not path.is_file():
+            fail(f"skills/{skill}/SKILL.md", "skill directory missing SKILL.md")
+            continue
         content = documents.get(path, "")
         match = re.match(r"\A---\nname: ([a-z0-9-]+)\ndescription: ([^\n]+)\n---\n", content)
         if not match:
@@ -205,10 +216,10 @@ def main():
         if len(documents.get(ROOT / file, "")) > limit:
             fail(file, f"core context budget exceeded: {limit} characters")
     router = documents.get(ROOT / "core/task-router.md", "")
-    for skill in SKILLS:
+    for skill in all_skills:
         if f"../skills/{skill}/SKILL.md" not in router:
             fail("core/task-router.md", f"missing route for {skill}")
-    for entry in ("adapters/codex/AGENTS.md", "adapters/claude/CLAUDE.md", "adapters/hermes/AGENTS.md"):
+    for entry in ("adapters/codex/AGENTS.md", "adapters/claude/CLAUDE.md", "adapters/hermes/AGENTS.md"), "adapters/antigravity/GEMINI.md":
         for core in ("universal-core", "task-router"):
             if f".agent-os/core/{core}.md" not in documents.get(ROOT / entry, ""):
                 fail(entry, f"missing host-root entry to {core}")
@@ -269,7 +280,7 @@ def main():
         print("FAIL\n" + "\n".join(findings))
         return 1
     print(f"PASS: {len(REQUIRED)} required paths; {len(documents)} Markdown files; "
-          f"{link_count} inline links; {len(SKILLS)} Skill headers; context budgets and adapter entries.")
+          f"{link_count} inline links; {len(all_skills)} Skill headers (dynamic scan); context budgets and adapter entries.")
     print("Scope: static subset only; external URLs and native Agent behavior are not validated.")
     return 0
 
